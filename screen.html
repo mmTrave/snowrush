@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#1a8edb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>雪脊疾驰 · SNOWRUSH</title>
+  <style>/*STYLE*/</style>
+</head>
+<body data-state="menu">
+  <canvas id="world" aria-label="单板滑雪赛道"></canvas>
+  <div id="flash"></div>
+  <div class="homeScreen">
+    <div class="brand" aria-label="SNOWRUSH 雪脊疾驰">
+      <svg viewBox="0 0 396 52" aria-hidden="true" fill="white">
+        <path d="M1 46 37 2l6 13-9 12-1-4-19 23zm20 0L54 6l19 40H50l-5-10h10l-4-10-16 20Z"/>
+        <g transform="translate(89 6)skewX(-13)">
+          <path id="S" d="M32 0v9H12v6h15l5 5v15l-5 5H0v-9h20v-6H5l-5-5V5l5-5Z"/>
+          <path d="M36 0h12l10 19V0h11v40H57L47 21v19H36Zm42 0h24l5 5v30l-5 5H78l-5-5V5Zm7 9v22h10V9Z" fill-rule="evenodd"/>
+          <path d="M110 0h12l2 25 6-25h11l4 25 4-25h11l-9 40h-14l-3-17-4 17h-15Z"/>
+          <g fill="#e2ff36">
+            <path d="M164 0h29l5 5v15l-6 5 6 15h-13l-5-14h-4v14h-12Zm12 9v9h10V9Z" fill-rule="evenodd"/>
+            <path d="M202 0h12v31h10V0h12v35l-5 5h-24l-5-5Z"/>
+            <use href="#S" x="240"/>
+            <path d="M276 0h12v15h10V0h12v40h-12V25h-10v15h-12Z"/>
+          </g>
+        </g>
+      </svg>
+      <div class="han"><i></i>雪<span>脊</span>疾<span>驰</span><i></i></div>
+    </div>
+    <div class="bottom">
+      <section id="select" aria-label="赛道选择">
+        <button class="round minor" id="prev" data-icon="chevron-left" aria-label="上一条赛道" title="上一条赛道"></button>
+        <div id="course">
+          <div class="route"><span data-icon="mountain-snow"></span><strong id="courseName">云杉山谷</strong></div>
+          <div class="meta"><b id="grade">初级</b><span id="meters">1,200 M</span></div>
+        </div>
+        <button class="round minor" id="next" data-icon="chevron-right" aria-label="下一条赛道" title="下一条赛道"></button>
+      </section>
+      <button id="start" class="cta"><span>开始滑行</span><i data-icon="chevrons-right"></i></button>
+      <div class="best"><div><i data-icon="trophy"></i>个人最佳</div><strong id="record">000000</strong></div>
+    </div>
+  </div>
+  <div id="hud" hidden>
+    <div class="scoreboard"><div class="smallLabel">得分</div><strong id="score">000000</strong><div class="gates"><i data-icon="flag"></i><span id="flags"></span></div></div>
+    <div class="distance"><div id="distText"></div><div class="line"><div id="fill"></div><i data-icon="flag"></i></div></div>
+    <div id="speedBox"><strong id="speed">0</strong> KM/H <div class="meter"><i></i></div></div>
+    <div id="timeBox"><i data-icon="timer"></i><span id="timer"></span></div>
+    <div id="toast"></div>
+    <div id="touch">
+      <div><button class="pad" data-action="left" data-icon="chevron-left" aria-label="向左"></button><button class="pad" data-action="right" data-icon="chevron-right" aria-label="向右"></button></div>
+      <div><button class="pad" data-action="brake" data-icon="arrow-down" aria-label="刹车"></button><button class="pad" data-action="jump" data-icon="arrow-up" aria-label="跳跃和转体"></button></div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="round" id="quality" data-icon="sliders-horizontal" aria-label="画质" title="画质" aria-expanded="false" aria-controls="qualityOptions"></button>
+    <div id="qualityOptions" hidden>
+      <strong>画质</strong>
+      <div class="levels" role="group" aria-label="画质档位">
+        <button data-level="1" aria-label="低画质">低</button>
+        <button data-level="2" aria-label="中画质">中</button>
+        <button data-level="3" aria-label="高画质">高</button>
+      </div>
+    </div>
+    <button class="round" id="sound" data-icon="volume-2" aria-label="关闭声音" title="关闭声音"></button>
+    <button class="round" id="full" data-icon="maximize" aria-label="全屏" title="全屏"></button>
+    <button class="round" id="pause" data-icon="pause" aria-label="暂停" title="暂停" hidden></button>
+  </div>
+  <div class="backdrop" id="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div class="ribbon" id="map"></div>
+      <h1 id="heading">暂停滑行</h1>
+      <div id="pausedQuality"></div>
+      <div id="result" hidden>
+        <div class="total"><i data-icon="trophy"></i><strong id="total"></strong></div>
+        <div id="status"></div>
+        <div class="stats">
+          <div>用时<b id="elapsed"></b></div><div>旗门<b id="passed"></b></div><div>最长连击<b id="streak"></b></div><div>特技<b id="tricks"></b></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="round" id="exit" data-icon="home" aria-label="返回选道" title="返回选道"></button>
+        <button class="cta" id="continue"><span>继续滑行</span><i data-icon="play"></i></button>
+        <button class="round" id="retry" data-icon="rotate-ccw" aria-label="重新开始" title="重新开始"></button>
+      </div>
+    </div>
+  </div>
+  <div id="error" hidden>无法启动 3D 画面，请在支持 WebGL 2 的浏览器中打开并启用硬件加速。</div>
+  <!--LICENSE-->
+  <script>/*GAME*/</script>
+</body>
+</html>

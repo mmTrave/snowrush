@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync,existsSync,mkdirSync,copyFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const require=createRequire(import.meta.url);
+const {buildSync}=require(existsSync('node_modules/esbuild')?'esbuild':'../spud-survivors/node_modules/esbuild');
+const read=path=>readFileSync(path,'utf8');
+const script=buildSync({entryPoints:['main.mjs'],bundle:true,minify:true,write:false,format:'iife',target:'es2020',legalComments:'inline'}).outputFiles[0].text;
+const page=read('screen.html').replace('/*STYLE*/',()=>read('game.css')).replace('/*GAME*/',()=>script).replace('<!--LICENSE-->',()=>`<!--\n${read('LICENSE-three.txt')}\n${read('LICENSE-lucide.txt')}\n-->`);
+writeFileSync('雪脊疾驰.html',page);
+mkdirSync('public',{recursive:true});
+writeFileSync('public/index.html',page);
+copyFileSync('favicon.svg','public/favicon.svg');
+console.log('Built 雪脊疾驰.html and public/index.html',Buffer.byteLength(page),'bytes');

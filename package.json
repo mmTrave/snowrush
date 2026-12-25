@@ -1,0 +1,7 @@
+{
+  "name": "snowrush",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test game.test.mjs graphics.test.mjs", "build": "node build.mjs"},
+  "devDependencies": {"esbuild": "^0.25.0"}
+}
