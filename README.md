@@ -34,3 +34,9 @@
 ## 开发
 
 `npm test` 运行离线玩法与画质测试。修改 `.mjs`、`screen.html` 或 `game.css` 后，在此目录运行 `npm install` 和 `npm run build` 重新生成单文件和 Vercel 使用的 `public/index.html`。Three.js 与图标数据已经包含在目录中，不需重新提取。相关许可在 `LICENSE-three.txt` 和 `LICENSE-lucide.txt`。
+
+## 自动部署
+
+GitHub 仓库：https://github.com/mmTrave/snowrush
+
+推送到 `main` 后，Vercel 会自动安装依赖、运行 `npm run build` 并发布 `public` 目录。
